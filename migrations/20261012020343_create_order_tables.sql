@@ -52,7 +52,7 @@ CREATE TABLE page_ranges (
   page_size TEXT CHECK (page_size IN ('a4', 'short', 'long')) NOT NULL DEFAULT 'short',
   color TEXT CHECK (color IN ('colored', 'black and white')) NOT NULL DEFAULT 'black and white',
   duplex TEXT CHECK (duplex IN ('single sided', 'double sided')) NOT NULL DEFAULT 'single sided',
-  FOREIGN KEY (file_id) REFERENCES files (id)
+  FOREIGN KEY (file_id) REFERENCES files (id) ON DELETE CASCADE
 );
 
 -- DOWN
