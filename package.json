@@ -10,7 +10,8 @@
     "migration:down": "tsx scripts/migrate.ts down",
     "migration:status": "tsx scripts/migrate.ts status",
     "migration:reset": "tsx scripts/migrate.ts reset",
-    "migration:fresh": "tsx scripts/migrate.ts fresh"
+    "migration:fresh": "tsx scripts/migrate.ts fresh",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.3",
