@@ -12,9 +12,6 @@
     "jsxImportSource": "hono/jsx",
     "rootDir": "./src",
     "outDir": "./dist",
-    "paths": {
-      "@/*": ["./src/*"]
-    }
   },
   "include": [
     "**/*.ts",

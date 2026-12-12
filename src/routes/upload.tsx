@@ -5,10 +5,10 @@ import { randomUUID } from "node:crypto";
 import { rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 
-import { type AppEnv } from "@/types/env.js";
-import { db } from "@/lib/db.js";
-import { getPdfInfo, pdfToImages, getBWPercentage } from "@/lib/pdf.js";
-import { arrayToRangeString } from "@/lib/page-range.js";
+import { type AppEnv } from "../types/env.js";
+import { db } from "../lib/db.js";
+import { getPdfInfo, pdfToImages, getBWPercentage } from "../lib/pdf.js";
+import { arrayToRangeString } from "../lib/page-range.js";
 
 export const upload = new Hono<AppEnv>();
 
