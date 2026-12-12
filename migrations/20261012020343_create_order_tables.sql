@@ -14,7 +14,7 @@ CREATE TABLE orders (
       'cancelled'
     )
   ),
-  created_at TEXT NOT NULL DEFAULT (strftime ('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  created_at TEXT NOT NULL DEFAULT (strftime ('%Y-%m-%dT%H:%M:%SZ', 'now')),
   queued_at TEXT,
   printing_at TEXT,
   printed_at TEXT,
@@ -40,7 +40,7 @@ CREATE TABLE files (
   mid_color_pages TEXT,
   -- 0.01 to 0.33
   spot_color_pages TEXT,
-  uploaded_at TEXT NOT NULL DEFAULT (strftime ('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  uploaded_at TEXT NOT NULL DEFAULT (strftime ('%Y-%m-%dT%H:%M:%SZ', 'now')),
   FOREIGN KEY (order_id) REFERENCES orders (id)
 );
 

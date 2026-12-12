@@ -3,7 +3,6 @@ import { db } from "./db.js";
 
 export const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
-// Matches the format of SQLite's strftime('%Y-%m-%dT%H:%M:%fZ') used in created_at
 function toSqliteTime(date: Date): string {
   return date.toISOString().replace(/\.\d{3}Z$/, "Z");
 }
