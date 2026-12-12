@@ -1,9 +1,8 @@
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { serveStatic } from "@hono/node-server/serve-static";
-
+import { env } from "./lib/env.js";
 import { type AppEnv } from "./types/env.js";
-
 import { home } from "./routes/home.js";
 import { signup } from "./routes/signup.js";
 import { login } from "./routes/login.js";
@@ -11,7 +10,6 @@ import { logout } from "./routes/logout.js";
 import { upload } from "./routes/upload.js";
 import { checkout } from "./routes/checkout.js";
 import { myaccount } from "./routes/myaccount.js";
-
 import { authenticationMiddleware } from "./middlewares/authentication.js";
 import { requireUserOne } from "./middlewares/authorization.js";
 
@@ -47,7 +45,7 @@ app.use(
 serve(
   {
     fetch: app.fetch,
-    port: 9001,
+    port: env.PORT,
   },
   (info) => {
     console.log(`Server is running on http://localhost:${info.port}`);
